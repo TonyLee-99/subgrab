@@ -1,0 +1,44 @@
+name: Bug report / 问题反馈
+description: Something doesn't work (a link fails, wrong output, crash) / 链接失败、结果不对、崩溃
+labels: [bug]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Command / 运行的命令
+      description: Remove any private tokens you don't want to share. / 可删掉不想公开的 token
+      placeholder: subgrab https://www.bilibili.com/video/BV... --cookies-from-browser chrome
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Full output / 完整输出
+      description: Run with `2>&1` and paste everything. / 加 `2>&1` 把输出全部贴上
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Site / 平台
+      options: [Bilibili, Xiaohongshu / RedNote, YouTube, Other / 其他]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions / 版本
+      description: "`subgrab --version`, `uv run yt-dlp --version`, OS"
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Network location / 网络所在地
+      description: Several sites behave differently by region. / 部分平台按地区返回不同内容
+      options: [Mainland China / 中国大陆, Outside mainland China / 中国大陆以外, Not sure / 不确定]
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else / 其他

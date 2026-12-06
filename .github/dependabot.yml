@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # yt-dlp ships site fixes almost weekly; keeping it fresh matters more than for most deps
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
