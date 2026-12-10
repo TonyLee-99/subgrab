@@ -22,6 +22,9 @@ class _QuietLogger:
     info = warning = error = debug
 
 
+FORMATS = ("bestaudio", "worstaudio", "best")
+
+
 def _backoff(n: int) -> float:
     return min(2.0**n, 20.0)
 
@@ -104,8 +107,11 @@ class YtdlpItem:
         last: Exception | None = None
         # if the best audio stream keeps failing (e.g. one CDN node misbehaves), fall back to
         # other streams, which are usually served from different mirrors
-        for fmt in ("bestaudio", "worstaudio", "best"):
-            opts = _opts(self.cookies, format=fmt, outtmpl=tmpl, noplaylist=True)
+        # Browser cookies can also hurt: a logged-in YouTube session is served by player
+        # clients that hide most audio formats, so every format is retried without cookies.
+        attempts = [(c, f) for c in dict.fromkeys([self.cookies, None]) for f in FORMATS]
+        for cookies, fmt in attempts:
+            opts = _opts(cookies, format=fmt, outtmpl=tmpl, noplaylist=True)
             with yt_dlp.YoutubeDL(opts) as ydl:
                 try:
                     info = ydl.extract_info(self.media.url, download=True)
@@ -135,6 +141,8 @@ def resolve(
         skip_download=True,
         writesubtitles=True,
         writeautomaticsub=True,
+        # metadata and subtitles only; a missing audio format must not fail this step
+        ignore_no_formats_error=True,
     )
     with yt_dlp.YoutubeDL(opts) as ydl:
         try:

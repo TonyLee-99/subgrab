@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- YouTube with `--cookies-from-browser` failed with "Requested format is not available":
+  a logged-in session is served by player clients that hide most audio formats. Resolving no
+  longer requires formats, and audio downloads retry without cookies.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added
